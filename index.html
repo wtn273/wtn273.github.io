@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WHIT NELSON ⚡ researcher</title>
+<meta name="description" content="Whit Nelson studies how people actually use AI, and builds tools that leave us sharper, not lazier.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     EASY EDITS — re-skin the whole site from here
+     ============================================================ */
+  :root{
+    --bg:        #fff0f7;   /* soft pink paper */
+    --bg-tint:   #ffe0ee;   /* deeper pink wash */
+    --card:      #ffffff;   /* panels */
+    --ink:       #241019;   /* deep plum near-black — text & outlines */
+    --muted:     #4f3040;   /* secondary/body text (darkened for readability) */
+    --pink:      #ff1f7a;   /* hot pink — fills, borders, accents */
+    --pink-link: #a8005a;   /* deep magenta — for pink TEXT/links (AA on tints) */
+    --pink-soft: #ffc1dd;   /* pale pink — soft fills */
+    --purple:    #7c3aed;   /* electric purple */
+    --cyan:      #22d3ee;   /* electric cyan (fills only) */
+    --yellow:    #ffd84d;   /* acid pop */
+    --shadow:    5px 5px 0 var(--ink);   /* hard comic-book shadow */
+    --shadow-sm: 3px 3px 0 var(--ink);
+    --radius:    14px;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+    --body: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; font-family:var(--body); color:var(--ink); background:var(--bg);
+    line-height:1.62; font-weight:500; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  }
+  /* halftone pink dot pattern — subtle, punk-poster feel */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-2;
+    background-image:radial-gradient(var(--pink-soft) 1.4px, transparent 1.5px);
+    background-size:18px 18px; opacity:.45;
+  }
+  a{color:var(--pink-link); text-decoration:none; font-weight:700;}
+  a:hover{color:var(--purple); text-decoration:underline; text-underline-offset:3px;}
+  /* keyboard focus visibility */
+  a:focus-visible, .btn:focus-visible, .chip:focus-visible, nav ul a:focus-visible{
+    outline:3px solid var(--purple); outline-offset:3px; border-radius:8px;
+  }
+  .skip{position:absolute; left:-999px; top:0; background:var(--ink); color:#fff;
+    padding:10px 16px; border-radius:8px; font-weight:700; z-index:100;}
+  .skip:focus{left:12px; top:12px;}
+  .wrap{max-width:840px; margin:0 auto; padding:0 22px;}
+
+  /* floating sticker decorations */
+  .sticker{position:fixed; z-index:-1; font-size:2rem; user-select:none; pointer-events:none; opacity:.85;
+    filter:drop-shadow(2px 2px 0 var(--ink));}
+  .s1{top:16%; left:5%; animation:float 6s ease-in-out infinite;}
+  .s2{top:34%; right:6%; animation:float 7s ease-in-out infinite .6s;}
+  .s3{top:64%; left:4%; animation:float 5.5s ease-in-out infinite .3s;}
+  .s4{top:80%; right:5%; animation:float 6.5s ease-in-out infinite .9s;}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-14px) rotate(8deg)}}
+  @media(max-width:700px){.sticker{display:none;}}
+
+  /* ---- nav ---- */
+  nav{position:sticky; top:14px; z-index:50; margin-top:14px;}
+  nav .bar{
+    max-width:840px; margin:0 auto; width:calc(100% - 44px);
+    display:flex; align-items:center; justify-content:space-between;
+    background:var(--card); border:3px solid var(--ink); border-radius:12px;
+    padding:9px 12px 9px 18px; box-shadow:var(--shadow-sm);
+  }
+  nav .brand{font-family:var(--display); font-weight:800; font-size:1.1rem; letter-spacing:.5px;
+    color:var(--ink); text-transform:uppercase;}
+  nav .brand .bolt{color:var(--pink-link);}
+  nav ul{display:flex; gap:4px; list-style:none; margin:0; padding:0;}
+  nav ul a{color:var(--ink); font-size:.82rem; font-weight:700; letter-spacing:.5px;
+    text-transform:uppercase; padding:7px 13px; border-radius:8px; transition:.13s;}
+  nav ul a:hover{background:var(--pink); color:var(--ink);}
+  @media(max-width:560px){ nav ul a{padding:6px 8px; font-size:.7rem;} nav .brand{font-size:.92rem;} }
+  @media(max-width:520px){
+    nav .bar{flex-direction:column; gap:8px; border-radius:16px; padding:11px 12px;}
+    nav ul{flex-wrap:wrap; justify-content:center;}
+  }
+
+  /* ---- hero ---- */
+  header.hero{padding:56px 0 36px;}
+  .hero-grid{display:flex; gap:40px; align-items:center; flex-wrap:wrap;}
+  .avatar-wrap{position:relative; flex:0 0 auto;}
+  .avatar{
+    width:164px; height:164px; border-radius:18px; transform:rotate(-4deg);
+    background:linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-family:var(--display); font-size:3.4rem; font-weight:800;
+    border:3px solid var(--ink); box-shadow:var(--shadow); overflow:hidden;
+  }
+  .avatar img{width:100%; height:100%; object-fit:cover;}
+  .avatar-wrap .badge{
+    position:absolute; bottom:-12px; right:-12px; background:var(--yellow); color:var(--ink);
+    border:3px solid var(--ink); border-radius:10px; padding:5px 9px; font-size:1.1rem; font-weight:800;
+    transform:rotate(8deg); animation:wiggle 3s ease-in-out infinite; box-shadow:var(--shadow-sm);}
+  @keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(12deg)}}
+
+  .hero .tag{display:inline-block; background:var(--purple); color:#fff; font-weight:700;
+    font-size:.82rem; letter-spacing:1px; text-transform:uppercase; padding:6px 14px;
+    border-radius:6px; margin:0 0 16px; border:2.5px solid var(--ink); box-shadow:var(--shadow-sm);}
+  .hero p{color:var(--muted); font-size:1.12rem; margin:0; max-width:48ch; font-weight:500;}
+
+  /* hero name — clean, no animation */
+  .name-title{font-family:var(--display); font-weight:800; font-size:3.4rem; line-height:1; margin:0 0 16px;
+    text-transform:uppercase; letter-spacing:1px; color:var(--ink);}
+  .wave{display:inline-block; animation:wave 2.4s ease-in-out infinite; transform-origin:70% 70%;}
+  @keyframes wave{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(16deg)}30%{transform:rotate(16deg)}50%{transform:rotate(12deg)}}
+
+  /* ---- sections ---- */
+  section{padding:32px 0;}
+  section h2{font-family:var(--display); font-size:1.9rem; margin:0 0 4px; color:var(--ink);
+    text-transform:uppercase; letter-spacing:.5px; display:flex; align-items:center; gap:12px;}
+  section h2 .bar-accent{width:34px; height:6px; background:var(--pink); border:2px solid var(--ink); border-radius:3px;}
+  section h2 .bar-accent.cyan{background:var(--cyan);}
+  section .lead{color:var(--muted); margin:0 0 22px; font-weight:500; text-transform:lowercase; letter-spacing:.3px;}
+
+  .panel{background:var(--card); border:3px solid var(--ink); border-radius:var(--radius);
+    padding:26px 30px; box-shadow:var(--shadow); position:relative; overflow:hidden; transition:.16s;}
+  .panel::before{content:""; position:absolute; left:0; top:0; bottom:0; width:8px; background:var(--purple);}
+  .panel.mom::before{background:var(--cyan);}
+  /* About: keyword line + numbered focus list */
+  .keywords{font-family:var(--display); font-weight:700; text-transform:uppercase; letter-spacing:.4px;
+    font-size:.82rem; color:var(--ink); line-height:1.6; margin:0 0 18px;}
+  .keywords .sep{color:var(--pink-link); margin:0 7px; font-weight:800;}
+  ol.focus{list-style:none; counter-reset:f; margin:6px 0 18px; padding:0;}
+  ol.focus li{position:relative; padding-left:42px; margin:0 0 14px; color:var(--muted);}
+  ol.focus li:last-child{margin-bottom:0;}
+  ol.focus li::before{counter-increment:f; content:counter(f); position:absolute; left:0; top:1px;
+    width:27px; height:27px; background:var(--pink); color:var(--ink); border:2px solid var(--ink);
+    border-radius:7px; font-family:var(--display); font-weight:800; font-size:.9rem;
+    display:flex; align-items:center; justify-content:center; box-shadow:2px 2px 0 var(--ink);}
+  ol.focus li:nth-child(2)::before{background:var(--cyan);}
+  .panel:hover{transform:translate(-2px,-2px); box-shadow:7px 7px 0 var(--ink);}
+  .panel p{margin:0 0 14px;} .panel p:last-child{margin-bottom:0;}
+
+  /* ---- research cards ---- */
+  .card{background:var(--card); border:3px solid var(--ink); border-radius:var(--radius);
+    padding:22px 26px; margin-bottom:18px; transition:.16s; position:relative; overflow:hidden;
+    box-shadow:var(--shadow-sm);}
+  .card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:8px; background:var(--pink);}
+  /* accent colors so the cards block out colorfully */
+  .card.cyan::before{background:var(--cyan);}
+  .card.yellow::before{background:var(--yellow);}
+  .card.purple::before{background:var(--purple);}
+  .card:hover{transform:translate(-2px,-2px); box-shadow:var(--shadow);}
+  /* project cards with a visual thumbnail */
+  .project{display:flex; gap:20px; align-items:flex-start;}
+  .project .thumb{flex:0 0 auto; width:96px; height:96px; border:3px solid var(--ink);
+    border-radius:12px; box-shadow:var(--shadow-sm); background:var(--bg-tint); overflow:hidden;}
+  .project .thumb svg{width:100%; height:100%; display:block;}
+  .project .pbody{flex:1 1 auto; min-width:0;}
+  .project .pbody h3{margin:8px 0 6px;}
+  @media(max-width:480px){ .project{flex-direction:column;} }
+  /* publications */
+  .subhead{font-family:var(--display); font-weight:800; text-transform:uppercase; letter-spacing:.5px;
+    font-size:1.35rem; color:var(--ink); margin:38px 0 16px; display:flex; align-items:center; gap:11px;}
+  .subhead::before{content:""; width:22px; height:6px; background:var(--purple); border:2px solid var(--ink); border-radius:3px;}
+  .pub{padding:18px 0; border-bottom:2px solid var(--line);}
+  .pub:first-child{padding-top:0;} .pub:last-child{border-bottom:none; padding-bottom:0;}
+  .pub-title{font-family:var(--display); font-weight:700; font-size:1.06rem; line-height:1.25;
+    color:var(--ink); display:inline-block; margin-bottom:5px;}
+  .pub-title:hover{color:var(--pink-link);}
+  .pub-auth{font-size:.9rem; color:var(--muted); margin:0 0 3px;}
+  .pub-auth b{color:var(--ink);}
+  .pub-venue{font-size:.86rem; color:var(--muted); margin:0;}
+  .pub-venue .v{font-weight:700; color:var(--ink); text-transform:uppercase; letter-spacing:.3px; font-size:.78rem;}
+  .card h3{margin:0 0 6px; font-size:1.18rem; font-family:var(--display); font-weight:700; color:var(--ink);}
+  .card .meta{display:inline-block; font-size:.74rem; font-weight:700; letter-spacing:.6px; text-transform:uppercase;
+    color:var(--ink); background:var(--cyan); border:2px solid var(--ink); padding:2px 10px; border-radius:6px; margin:0 0 10px;}
+  .card .meta.wip{background:var(--yellow);}
+  .card p{margin:0; color:var(--muted); font-size:.98rem;}
+  .card .links{margin-top:13px; font-size:.84rem; display:flex; gap:8px; flex-wrap:wrap;}
+  .card .links a{background:var(--bg-tint); border:2px solid var(--ink); padding:5px 12px;
+    border-radius:7px; color:var(--ink); text-transform:uppercase; letter-spacing:.4px; font-size:.76rem;}
+  .card .links a:hover{background:var(--pink); color:var(--ink); text-decoration:none;}
+
+  /* ---- whetstone feature ---- */
+  .feature{background:linear-gradient(135deg, #ffe7f2, #efe4ff);
+    border:3px solid var(--ink); border-radius:var(--radius); padding:30px 34px; position:relative;
+    box-shadow:var(--shadow); transition:.16s;}
+  .feature::before{content:""; position:absolute; left:0; top:0; bottom:0; width:8px; background:var(--pink);
+    border-radius:11px 0 0 11px;}
+  .feature:hover{transform:translate(-2px,-2px); box-shadow:7px 7px 0 var(--ink);}
+  .feature .stamp{position:absolute; top:-16px; right:22px; background:var(--yellow); color:var(--ink);
+    font-family:var(--display); font-weight:800; font-size:.74rem; letter-spacing:.6px; text-transform:uppercase;
+    padding:5px 13px; border-radius:7px; transform:rotate(5deg); border:2.5px solid var(--ink); box-shadow:var(--shadow-sm);}
+  .feature h3{font-family:var(--display); font-weight:800; font-size:1.7rem; margin:0 0 2px; color:var(--ink);
+    text-transform:uppercase;}
+  .feature .sub{color:var(--pink-link); font-weight:700; font-size:.82rem; text-transform:uppercase; letter-spacing:.8px; margin:0 0 14px;}
+  /* two-up blog series */
+  .series-grid{display:flex; gap:18px; flex-wrap:wrap;}
+  .series-grid .feature{flex:1 1 280px;}
+  .feature.sandbox{background:linear-gradient(135deg, #e3fbff, #fff5dd);}
+  .feature.sandbox::before{background:var(--cyan);}
+  .feature.sandbox .sub{color:#0b6a76;}
+  .feature p{color:var(--muted); margin:0 0 22px;}
+
+  /* buttons */
+  .btn{display:inline-block; background:var(--pink); color:var(--ink); padding:13px 26px; border-radius:9px;
+    font-weight:700; font-size:.86rem; font-family:var(--display); letter-spacing:.8px; text-transform:uppercase;
+    border:3px solid var(--ink); box-shadow:var(--shadow-sm); transition:.13s;}
+  .btn:hover{transform:translate(-2px,-2px); box-shadow:var(--shadow); color:var(--ink);}
+  .btn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink);}
+  .btn.ghost{background:var(--cyan);}
+
+  /* ---- contact chips ---- */
+  .contact-row{display:flex; gap:11px; flex-wrap:wrap; margin-top:8px;}
+  .chip{display:inline-flex; align-items:center; gap:8px; background:var(--card);
+    border:3px solid var(--ink); border-radius:9px; padding:10px 17px;
+    font-size:.86rem; font-weight:700; letter-spacing:.4px; text-transform:uppercase; color:var(--ink);
+    box-shadow:var(--shadow-sm); transition:.13s;}
+  .chip:hover{background:var(--pink); transform:translate(-2px,-2px); box-shadow:var(--shadow);}
+
+  footer{padding:42px 0 66px; color:var(--muted); font-size:.82rem; text-align:center; font-weight:600;
+    text-transform:uppercase; letter-spacing:.6px;}
+  footer .bolt{color:var(--pink-link);}
+
+  /* placeholder helper — highlights stuff to swap. Remove .ph rule when done. */
+  .ph{background:var(--yellow); border-radius:5px; padding:0 4px; color:var(--ink); font-weight:700;}
+
+  /* respect users who prefer less motion — kills all decorative animation */
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      animation-duration:.001ms !important; animation-iteration-count:1 !important;
+      transition-duration:.001ms !important; scroll-behavior:auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#about">Skip to content</a>
+
+<!-- floating stickers (decorative) -->
+<div class="sticker s1" aria-hidden="true">⚡</div>
+<div class="sticker s2" aria-hidden="true">✦</div>
+<div class="sticker s3" aria-hidden="true">★</div>
+<div class="sticker s4" aria-hidden="true">⚡</div>
+
+<nav>
+  <div class="bar">
+    <span class="brand">WHIT NELSON <span class="bolt">⚡</span></span>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#mom">Mom</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#whetstone">Writing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="avatar-wrap">
+      <!-- To add your photo: replace the "WN" line below with <img src="headshot.jpg" alt="Whit Nelson"> -->
+      <div class="avatar">WN</div>
+      <div class="badge">✦</div>
+    </div>
+    <div>
+      <h1 class="name-title">HI, I'M WHIT <span class="wave">👋</span></h1>
+      <div><span class="tag">researcher · participatory design for human-centered AI</span></div>
+      <p>I study how to build AI with people instead of around them, working alongside the experts and communities it reaches. ⚡</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <h2><span class="bar-accent"></span>About</h2>
+      <p class="lead">who i am &amp; what i'm chasing</p>
+      <div class="panel">
+        <p class="keywords">Participatory &amp; Co-Design <span class="sep">‣</span> Human-Centered AI <span class="sep">‣</span> AI for Domain Experts <span class="sep">‣</span> Public-Interest Tech</p>
+        <p>I use <strong style="color:var(--pink-link)">participatory and co-design methods</strong> to put domain experts and the communities AI actually affects at the center of how it gets built. So much AI shows up in people's work and lives fully formed, designed <em>around</em> them rather than <em>with</em> them. I'm interested in flipping that.</p>
+        <p>Most of my work falls into two halves:</p>
+        <ol class="focus">
+          <li>Working with <strong>domain experts</strong> to shape what AI does in their work: what's worth handing to it, and what should stay human. With social workers and homelessness caseworkers I've <a href="https://openreview.net/forum?id=XyLgLwT5wJ" target="_blank" rel="noopener">co-designed LLM tools</a> and studied <a href="https://doi.org/10.1145/3613904.3642014" target="_blank" rel="noopener">how case notes actually get written and used</a>.</li>
+          <li>Working with <strong>affected communities</strong> to define and stress-test how AI's benefits and harms get distributed, before anything ships. Right now that means running participatory workshops on how the noise of urban air taxis should be shared across Austin neighborhoods, and bringing providers and mothers together around AI in maternal health.</li>
+        </ol>
+        <p>I'm a PhD student at the <a href="https://www.ischool.utexas.edu/" target="_blank" rel="noopener">School of Information</a> at UT Austin, advised by <a href="http://minlee.net/" target="_blank" rel="noopener">Min Kyung Lee</a> in the <a href="https://hai.ischool.utexas.edu/" target="_blank" rel="noopener">Human-AI Interaction Lab</a>.</p>
+        <p>Outside the lab, I'm a mom, a role that's increasingly shaping the questions I ask. More on that over in <a href="#mom">Mom Mode</a> and in <a href="#whetstone">The Sandbox</a>. ⚡</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOM -->
+  <section id="mom">
+    <div class="wrap">
+      <h2><span class="bar-accent cyan"></span>Mom Mode</h2>
+      <p class="lead">wonder, on repeat</p>
+      <div class="panel mom">
+        <p>I'm also a mom, and by a wide margin it's the most demanding and most clarifying thing I do. I welcomed a baby girl this past April, and she's already the most joyful upheaval of my life.</p>
+        <p>It's reshaped how I think about time, attention, and what's actually worth building, and it's starting to find its way into my research, too. I don't keep this part of my life in a separate box, so it lives here right alongside the work. You'll also find it in <a href="#whetstone">The Sandbox</a>, my monthly notes on raising a tiny human. 🍼</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <div class="wrap">
+      <h2><span class="bar-accent"></span>Research</h2>
+      <p class="lead">current projects &amp; recent papers</p>
+
+      <!-- PROJECT 1: case notes -->
+      <div class="card project pink">
+        <div class="thumb">
+          <svg viewBox="0 0 100 100" role="img" aria-label="Stacked case notes with a magnifying glass" xmlns="http://www.w3.org/2000/svg">
+            <rect x="30" y="18" width="42" height="56" rx="6" fill="#ffffff" stroke="#241019" stroke-width="4"/>
+            <rect x="20" y="26" width="42" height="56" rx="6" fill="#ffffff" stroke="#241019" stroke-width="4"/>
+            <g stroke="#241019" stroke-width="3" stroke-linecap="round">
+              <line x1="28" y1="40" x2="54" y2="40"/><line x1="28" y1="50" x2="54" y2="50"/><line x1="28" y1="60" x2="46" y2="60"/>
+            </g>
+            <circle cx="66" cy="64" r="14" fill="#ff1f7a" stroke="#241019" stroke-width="4"/>
+            <circle cx="66" cy="64" r="5" fill="#ffffff" stroke="#241019" stroke-width="2.5"/>
+            <line x1="76" y1="74" x2="86" y2="84" stroke="#241019" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="pbody">
+          <span class="meta wip">in progress</span>
+          <h3>Case Notes &amp; the Hidden Work of Care</h3>
+          <p>A computational narrative analysis of more than 90,000 homelessness case notes, adapting LLM-based concept induction to read short, sensitive text under a strict privacy constraint. Early analysis suggests case management is largely coordination work, aimed at landlords, agencies, and benefits systems more than the client, the kind of relational labor that checkbox systems and performance metrics tend to make invisible.</p>
+        </div>
+      </div>
+
+      <!-- PROJECT 2: capability cards -->
+      <div class="card project cyan">
+        <div class="thumb">
+          <svg viewBox="0 0 100 100" role="img" aria-label="A fan of capability cards with a sparkle" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="34" width="32" height="44" rx="6" fill="#5fe9ff" stroke="#241019" stroke-width="4" transform="rotate(-15 36 56)"/>
+            <rect x="48" y="34" width="32" height="44" rx="6" fill="#ffd84d" stroke="#241019" stroke-width="4" transform="rotate(15 64 56)"/>
+            <rect x="34" y="24" width="32" height="46" rx="6" fill="#ffffff" stroke="#241019" stroke-width="4"/>
+            <path d="M50,34 Q51.6,42 60,44 Q51.6,46 50,54 Q48.4,46 40,44 Q48.4,42 50,34 Z" fill="#ff1f7a" stroke="#241019" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="pbody">
+          <span class="meta wip">in progress</span>
+          <h3>Capability Cards for Co-Designing with Experts</h3>
+          <p>A co-design method that helps domain experts imagine LLM tools for their own work. Fifteen social workers used "capability cards" (17 LLM capabilities, organized by cognitive complexity) to generate over a hundred application ideas, each carrying a built-in sense of what to hand to AI and what to keep human.</p>
+        </div>
+      </div>
+
+      <!-- PROJECT 3: UAM -->
+      <div class="card project yellow">
+        <div class="thumb">
+          <svg viewBox="0 0 100 100" role="img" aria-label="An air taxi with sound waves spreading below" xmlns="http://www.w3.org/2000/svg">
+            <line x1="38" y1="40" x2="24" y2="32" stroke="#241019" stroke-width="4" stroke-linecap="round"/>
+            <line x1="62" y1="40" x2="76" y2="32" stroke="#241019" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="22" cy="30" rx="10" ry="4" fill="#ffffff" stroke="#241019" stroke-width="3"/>
+            <ellipse cx="78" cy="30" rx="10" ry="4" fill="#ffffff" stroke="#241019" stroke-width="3"/>
+            <rect x="38" y="36" width="24" height="13" rx="6" fill="#ffd84d" stroke="#241019" stroke-width="4"/>
+            <circle cx="50" cy="52" r="4" fill="#ff1f7a" stroke="#241019" stroke-width="3"/>
+            <path d="M30,66 Q50,78 70,66" fill="none" stroke="#241019" stroke-width="3" stroke-linecap="round"/>
+            <path d="M24,76 Q50,92 76,76" fill="none" stroke="#ff1f7a" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="pbody">
+          <span class="meta wip">in progress</span>
+          <h3>Sharing the Sky: Fairness for Urban Air Taxis</h3>
+          <p>A participatory workshop where Austin residents, advocates, and city staff decide how the noise of future urban air taxis should be shared across neighborhoods. Instead of reacting to a fairness metric handed to them, communities help define and stress-test what "fair" should mean in the first place.</p>
+        </div>
+      </div>
+
+      <!-- PROJECT 4: maternal health -->
+      <div class="card project purple">
+        <div class="thumb">
+          <svg viewBox="0 0 100 100" role="img" aria-label="A bridge with a heart above it" xmlns="http://www.w3.org/2000/svg">
+            <line x1="14" y1="66" x2="86" y2="66" stroke="#241019" stroke-width="5" stroke-linecap="round"/>
+            <path d="M18,66 Q50,34 82,66" fill="none" stroke="#241019" stroke-width="4"/>
+            <g stroke="#241019" stroke-width="3">
+              <line x1="34" y1="66" x2="34" y2="51"/><line x1="50" y1="66" x2="50" y2="46"/><line x1="66" y1="66" x2="66" y2="51"/>
+            </g>
+            <line x1="20" y1="66" x2="20" y2="80" stroke="#241019" stroke-width="5" stroke-linecap="round"/>
+            <line x1="80" y1="66" x2="80" y2="80" stroke="#241019" stroke-width="5" stroke-linecap="round"/>
+            <path d="M50,40 C50,40 41,33 41,27 C41,23 45,21 48,24 C49,25 50,26 50,26 C50,26 51,25 52,24 C55,21 59,23 59,27 C59,33 50,40 50,40 Z" fill="#ff1f7a" stroke="#241019" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="pbody">
+          <span class="meta wip">in progress</span>
+          <h3>AI &amp; Maternal Health: Whose Knowledge Counts?</h3>
+          <p>A workshop that brings three groups together as equals: HCI and AI researchers, maternal-care providers, and women who have lived pregnancy and postpartum. Together they co-design AI that fills gaps in maternal care without overwriting the knowledge already there, around one question: when the data and the body disagree, whose knowledge counts?</p>
+        </div>
+      </div>
+
+      <h3 class="subhead">Publications</h3>
+      <div class="panel pubs">
+        <div class="pub">
+          <a class="pub-title" href="https://openreview.net/forum?id=XyLgLwT5wJ" target="_blank" rel="noopener">Designing LLM-Based Support for Homelessness Caseworkers</a>
+          <p class="pub-auth"><b>Whitney Nelson</b>, Min Kyung Lee, Eunsol Choi, Victor Wang</p>
+          <p class="pub-venue"><span class="v">AAAI 2024 Workshop on Public Sector LLMs</span> · <a href="https://openreview.net/pdf?id=XyLgLwT5wJ" target="_blank" rel="noopener">PDF</a> · <a href="https://openreview.net/forum?id=XyLgLwT5wJ" target="_blank" rel="noopener">OpenReview</a></p>
+        </div>
+        <div class="pub">
+          <a class="pub-title" href="https://doi.org/10.1145/3613904.3642014" target="_blank" rel="noopener">Aligning Data with the Goals of an Organization and Its Workers: Designing Data Labeling for Social Service Case Notes</a>
+          <p class="pub-auth">Apoorva Gondimalla, Varshinee Sreekanth, Govind Joshi, <b>Whitney Nelson</b>, Eunsol Choi, Stephen C. Slota, Sherri R. Greenberg, Kenneth R. Fleischmann, Min Kyung Lee</p>
+          <p class="pub-venue"><span class="v">CHI 2024</span> · <a href="https://doi.org/10.1145/3613904.3642014" target="_blank" rel="noopener">Paper</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHETSTONE -->
+  <section id="whetstone">
+    <div class="wrap">
+      <h2><span class="bar-accent"></span>Writing</h2>
+      <p class="lead">two monthly series · where i think out loud</p>
+      <div class="series-grid">
+        <div class="feature">
+          <span class="stamp">monthly ⚡</span>
+          <h3>The Whetstone</h3>
+          <p class="sub">monthly AI audit</p>
+          <p>Each month I audit my own AI use: what I leaned on, what made me sharper, and what quietly made me lazier. A whetstone sharpens the blade; the question is whether mine still does. 🪨⚡</p>
+          <a class="btn" href="https://whitneynelson.substack.com/" target="_blank" rel="noopener">Read The Whetstone →</a>
+        </div>
+        <div class="feature sandbox">
+          <span class="stamp">monthly 🪣</span>
+          <h3>The Sandbox</h3>
+          <p class="sub">monthly mom notes</p>
+          <p>Field notes from raising a tiny human while studying the tools reshaping childhood: the messes, the small wins, and the questions I don't have answers to yet. 🪣</p>
+          <a class="btn ghost" href="https://whitneynelson.substack.com/" target="_blank" rel="noopener">Read The Sandbox →</a>
+        </div>
+      </div>
+      <p style="font-size:.84rem; margin:16px 0 0;">Both features live on one Substack: <a href="https://whitneynelson.substack.com/" target="_blank" rel="noopener">whitneynelson.substack.com</a></p>
+    </div>
+  </section>
+
+  <!-- CONTACT / CV -->
+  <section id="contact">
+    <div class="wrap">
+      <h2><span class="bar-accent"></span>CV &amp; Contact</h2>
+      <p class="lead">let's collaborate, trade ideas, or just say hi</p>
+      <!-- CV button hidden for now. To re-enable: drop cv.pdf in this folder and restore the line below.
+      <p style="margin:0 0 18px;"><a class="btn ghost" href="cv.pdf" target="_blank" rel="noopener">⬇ Download CV</a></p>
+      -->
+      <div class="contact-row">
+        <a class="chip" href="mailto:whitney.nelson42@gmail.com">✉ Email</a>
+        <a class="chip" href="https://scholar.google.com/citations?user=dyDAZKgAAAAJ&hl=en" target="_blank" rel="noopener">🎓 Scholar</a>
+        <a class="chip" href="https://www.linkedin.com/in/whitney-nelson/" target="_blank" rel="noopener">💼 LinkedIn</a>
+        <a class="chip" href="https://github.com/wtn273" target="_blank" rel="noopener">💻 GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    built by Whit Nelson <span class="bolt">⚡</span> © <span id="year"></span> <span class="bolt">⚡</span> curiosity &amp; a healthy skepticism of my own AI use
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
